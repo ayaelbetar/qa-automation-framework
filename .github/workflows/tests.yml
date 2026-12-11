@@ -1,0 +1,36 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
+      - name: End-to-end, accessibility and performance budget
+        run: npx playwright test
+        env:
+          CI: 'true'
+      - name: Stability check (every test 3 times)
+        # A test that passes only sometimes fails this step. Runs on pull requests only, to keep main fast.
+        if: github.event_name == 'pull_request'
+        run: npx playwright test --repeat-each=3 --reporter=dot
+        env:
+          CI: 'true'
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
