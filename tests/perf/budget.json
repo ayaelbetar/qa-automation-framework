@@ -1,0 +1,10 @@
+{
+  "_comment": "Performance budget for the books page, measured in a desktop Chrome with a 4x slower CPU. A change that goes over fails the build; raising a number needs a reason in the PR.",
+  "firstContentfulPaintMs": 1500,
+  "largestContentfulPaintMs": 2500,
+  "cumulativeLayoutShift": 0.1,
+  "totalBlockingTimeMs": 200,
+  "scriptBytes": 20000,
+  "styleBytes": 10000,
+  "requests": 10
+}
