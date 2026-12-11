@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story Shelf</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to books</a>
+  <header>
+    <h1>Story Shelf</h1>
+    <nav aria-label="Main">
+      <a href="/" aria-current="page">Books</a>
+      <a href="/login.html">Sign in</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="find-heading">
+      <h2 id="find-heading">Find a book</h2>
+      <form id="filters" role="search">
+        <label for="search">Search by title</label>
+        <input id="search" name="search" type="search" autocomplete="off">
+
+        <label for="age">Age</label>
+        <select id="age" name="age">
+          <option value="">All ages</option>
+          <option value="3-5">3–5</option>
+          <option value="6-8">6–8</option>
+          <option value="9-12">9–12</option>
+        </select>
+      </form>
+      <p id="result-count" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="books-heading">
+      <h2 id="books-heading">Books</h2>
+      <!-- Placeholder cards hold the space until the books load, so the page does not jump (CLS). -->
+      <ul id="books" class="grid" aria-busy="true">
+        <li class="card skeleton" aria-hidden="true"><span class="cover"></span><span class="line"></span><span class="line short"></span><span class="btn"></span></li>
+        <li class="card skeleton" aria-hidden="true"><span class="cover"></span><span class="line"></span><span class="line short"></span><span class="btn"></span></li>
+        <li class="card skeleton" aria-hidden="true"><span class="cover"></span><span class="line"></span><span class="line short"></span><span class="btn"></span></li>
+        <li class="card skeleton" aria-hidden="true"><span class="cover"></span><span class="line"></span><span class="line short"></span><span class="btn"></span></li>
+        <li class="card skeleton" aria-hidden="true"><span class="cover"></span><span class="line"></span><span class="line short"></span><span class="btn"></span></li>
+        <li class="card skeleton" aria-hidden="true"><span class="cover"></span><span class="line"></span><span class="line short"></span><span class="btn"></span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading">My reading list (<span id="list-count">0</span>)</h2>
+      <ul id="reading-list"></ul>
+      <p id="list-empty">No books yet. Add one from the list above.</p>
+    </section>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

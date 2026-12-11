@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Story Shelf</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Story Shelf</h1>
+    <nav aria-label="Main">
+      <a href="/">Books</a>
+      <a href="/login.html" aria-current="page">Sign in</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h2>Sign in</h2>
+    <form id="login" novalidate>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+      <p id="email-error" class="error" hidden></p>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-error">
+      <p id="password-error" class="error" hidden></p>
+
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="welcome" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="/login.js" defer></script>
+</body>
+</html>

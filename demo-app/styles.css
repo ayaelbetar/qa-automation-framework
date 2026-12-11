@@ -1,0 +1,26 @@
+:root { --ink: #1d1b2f; --muted: #4a4760; --accent: #5b3fd6; --bg: #fbfaff; --card: #ffffff; --error: #b00020; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: var(--card); border-bottom: 1px solid #e4e1f2; }
+header h1 { font-size: 1.4rem; margin: 0; }
+nav a { margin-left: 16px; color: var(--accent); }
+nav a[aria-current="page"] { font-weight: 700; }
+main { max-width: 960px; margin: 0 auto; padding: 24px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 8px; top: 8px; background: var(--card); padding: 8px; }
+form label { display: block; margin-top: 12px; font-weight: 600; }
+input, select { width: 100%; max-width: 360px; padding: 8px; border: 1px solid #8a86a3; border-radius: 6px; font: inherit; }
+button { margin-top: 12px; padding: 8px 14px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; }
+.grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid #e4e1f2; border-radius: 10px; padding: 12px; }
+.card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.card p { margin: 0; color: var(--muted); }
+.cover { width: 100%; aspect-ratio: 3 / 4; border-radius: 6px; display: block; }
+.error { color: var(--error); margin: 4px 0 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#result-count { min-height: 1.5em; }
+.skeleton .cover, .skeleton .line, .skeleton .btn { background: #ece9f6; border-radius: 6px; }
+.skeleton .line { display: block; height: 1.2em; margin-top: 8px; }
+.skeleton .line.short { width: 50%; height: 1.5em; }
+.skeleton .btn { display: block; width: 64px; height: 40px; margin-top: 12px; }
