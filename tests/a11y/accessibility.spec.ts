@@ -31,6 +31,13 @@ test.describe('Accessibility (axe, WCAG 2.1 AA)', () => {
     expect(await scan(page, testInfo)).toEqual([]);
   });
 
+  test('books page when the books cannot be loaded', async ({ booksPage, page }, testInfo) => {
+    await page.route('**/api/books', route => route.fulfill({ status: 500, contentType: 'application/json', body: '{}' }));
+    await page.goto('/');
+    await expect(booksPage.resultCount).toHaveText(/could not be loaded/);
+    expect(await scan(page, testInfo)).toEqual([]);
+  });
+
   test('sign-in page showing errors', async ({ loginPage, page }, testInfo) => {
     await loginPage.open();
     await loginPage.signIn('nope', 'short');

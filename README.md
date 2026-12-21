@@ -43,7 +43,7 @@ tests/
 | Search and filters | Partial, case-insensitive search; age filter combined with search; an empty result says so |
 | Reading list | Add and remove; the button's pressed state; survives a reload; a corrupted saved list doesn't break the page |
 | Sign-in | Valid sign-in; the same message for a wrong password and an unknown email; 5 invalid email formats; minimum password length; nothing is sent to the server while the form is invalid |
-| Resilience | An empty API answer, using `page.route` to fake the server |
+| Resilience | An empty API answer, a server error and a lost connection, using `page.route` to fake the server; a failure shows a message instead of endless placeholders |
 | Accessibility | No serious or critical axe violations on each page and state (including error states); skip link; keyboard-only add; buttons whose name says which book |
 | Performance | FCP, LCP, CLS and Total Blocking Time with a 4× slower CPU; script and style bytes; request count |
 

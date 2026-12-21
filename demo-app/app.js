@@ -75,9 +75,23 @@ function toggle(id) {
   renderList();
 }
 
+// Without this, a failed request would leave the placeholder cards on screen forever.
+function showLoadError() {
+  const ul = document.getElementById('books');
+  ul.innerHTML = '';
+  ul.removeAttribute('aria-busy');
+  document.getElementById('result-count').textContent = 'Books could not be loaded. Please try again later.';
+}
+
 async function start() {
-  const response = await fetch('/api/books');
-  books = await response.json();
+  try {
+    const response = await fetch('/api/books');
+    if (!response.ok) throw new Error(`Books API answered ${response.status}`);
+    books = await response.json();
+  } catch {
+    showLoadError();
+    return;
+  }
   document.getElementById('filters').addEventListener('input', renderBooks);
   document.getElementById('filters').addEventListener('submit', e => e.preventDefault());
   document.getElementById('books').addEventListener('click', e => {
