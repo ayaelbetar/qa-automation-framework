@@ -1,5 +1,7 @@
 import { test, expect } from '../support/fixtures';
 
+const BOOKS_ERROR = 'Books could not be loaded. Please try again later.';
+
 test.describe('Finding books', () => {
   test.beforeEach(async ({ booksPage }) => {
     await booksPage.open();
@@ -66,8 +68,24 @@ test.describe('Reading list', () => {
   });
 });
 
-test('shows an empty list when the books API fails', async ({ booksPage, page }) => {
+test('shows an empty list when the books API returns no books', async ({ booksPage, page }) => {
   await page.route('**/api/books', route => route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
   await page.goto('/');
   await expect(booksPage.resultCount).toHaveText('0 books');
+});
+
+test.describe('When the books API is down', () => {
+  test('a server error shows a message instead of endless placeholders', async ({ booksPage, page }) => {
+    await page.route('**/api/books', route => route.fulfill({ status: 500, contentType: 'application/json', body: '{}' }));
+    await page.goto('/');
+    await expect(booksPage.resultCount).toHaveText(BOOKS_ERROR);
+    await expect(booksPage.placeholders).toHaveCount(0);
+  });
+
+  test('a lost connection shows the same message', async ({ booksPage, page }) => {
+    await page.route('**/api/books', route => route.abort());
+    await page.goto('/');
+    await expect(booksPage.resultCount).toHaveText(BOOKS_ERROR);
+    await expect(booksPage.placeholders).toHaveCount(0);
+  });
 });

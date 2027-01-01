@@ -5,6 +5,7 @@ export class BooksPage {
   readonly age: Locator;
   readonly resultCount: Locator;
   readonly cards: Locator;
+  readonly placeholders: Locator;
   readonly readingList: Locator;
   readonly listCount: Locator;
   readonly listEmpty: Locator;
@@ -14,6 +15,7 @@ export class BooksPage {
     this.age = page.getByLabel('Age');
     this.resultCount = page.getByRole('status');
     this.cards = page.locator('[data-testid="book-card"]');
+    this.placeholders = page.locator('#books .skeleton');
     this.readingList = page.locator('#reading-list li');
     this.listCount = page.locator('#list-count');
     this.listEmpty = page.getByText('No books yet.');
